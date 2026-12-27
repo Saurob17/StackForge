@@ -1,5 +1,7 @@
 const app=require('./app');
+const {PORT}=require('./secret');
 
-app.listen(3001, () => {
-    console.log("server is running in http://localhost:3001");
+
+app.listen(PORT, () => {
+    console.log(`server is running in http://localhost:${PORT}`);
 });

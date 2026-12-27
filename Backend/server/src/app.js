@@ -4,6 +4,7 @@ const morgan = require("morgan");
 const createError = require("http-errors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
+const userRouter = require("../routers/userRouter");
 
 const app = express();
 
@@ -15,13 +16,14 @@ app.use(helmet());
 
 // ==================================
 // 2. Logger Middleware
-// ==================================
+// ==================================                                           
 
 app.use(morgan("dev"));
 
 // ==================================
 // 3. Rate Limiting
 // ==================================
+
 
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -51,47 +53,15 @@ app.use(express.urlencoded({
 // 5. Routes
 // ==================================
 
+app.use('/api/users',userRouter);
+
 app.get("/test", (req, res) => {
     res.status(200).json({
         message: "This is a test message for API"
     });
 });
 
-// Custom Middleware
 
-const isLoggedIn = (req, res, next) => {
-
-    const login = true;
-
-    if (login) {
-
-        req.user = {
-            id: 101
-        };
-
-        next();
-
-    } else {
-
-        return res.status(401).json({
-            message: "You are not logged in"
-        });
-
-    }
-};
-
-// User API
-
-app.get("/api/user", isLoggedIn, (req, res) => {
-
-    console.log(req.user.id);
-
-    res.status(200).json({
-        message: "This is user API",
-        userId: req.user.id
-    });
-
-});
 
 // Products API
 
@@ -103,15 +73,7 @@ app.get("/products", (req, res) => {
 
 });
 
-// Home API
 
-app.get("/", (req, res) => {
-
-    res.status(200).json({
-        message: "Welcome to the server"
-    });
-
-});
 
 // ==================================
 // 6. Client Error Handling (404)
