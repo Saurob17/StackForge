@@ -1,6 +1,4 @@
-const express = require("express");
-const app = express();
-
+const app=require('./app');
 
 app.listen(3001, () => {
     console.log("server is running in http://localhost:3001");
